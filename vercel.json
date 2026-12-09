@@ -1,0 +1,25 @@
+{
+  "functions": {
+    "backend/**/*.php": {
+      "runtime": "vercel-php@0.7.3"
+    }
+  },
+  "routes": [
+    {
+      "src": "^/backend/(.*\\.php)$",
+      "dest": "/backend/$1"
+    },
+    {
+      "src": "^/$",
+      "dest": "/frontend/index.html"
+    },
+    {
+      "src": "^/(dashboard\\.html|detail\\.html|index\\.html|login\\.html|register\\.html)$",
+      "dest": "/frontend/$1"
+    },
+    {
+      "src": "^/(assets|css|js)/(.*)$",
+      "dest": "/frontend/$1/$2"
+    }
+  ]
+}
