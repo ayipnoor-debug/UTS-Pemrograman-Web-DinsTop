@@ -1,11 +1,12 @@
 <?php
 header("Content-Type: application/json; charset=UTF-8");
 
-$host     = getenv("TIDB_HOST") ?: "localhost";
-$port     = getenv("TIDB_PORT") ?: "3306";
-$dbname   = getenv("TIDB_DATABASE") ?: "pt_dinstop";
-$username = getenv("TIDB_USER") ?: "root";
-$password = getenv("TIDB_PASSWORD") ?: "";
+$host     = trim(getenv("TIDB_HOST") ?: "localhost");
+$port     = trim(getenv("TIDB_PORT") ?: "3306");
+$dbname   = trim(getenv("TIDB_DATABASE") ?: "pt_dinstop");
+$username = trim(getenv("TIDB_USER") ?: "root");
+$password = trim(getenv("TIDB_PASSWORD") ?: "", "\r\n");
+
 
 $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
 
