@@ -1,9 +1,14 @@
 {
-  "functions": {
-    "backend/**/*.php": {
-      "runtime": "vercel-php@0.7.3"
+  "builds": [
+    {
+      "src": "backend/api/*.php",
+      "use": "vercel-php@0.7.3"
+    },
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
     }
-  },
+  ],
   "routes": [
     {
       "src": "^/backend/(.*\\.php)$",
